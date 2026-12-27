@@ -149,7 +149,8 @@ async function analyze(url) {
     try {
       browser = await puppeteer.launch({
         headless: true,
-        executablePath: '/usr/bin/chromium-browser',
+        // Set CHROMIUM_PATH to use a system browser; otherwise Puppeteer's own download is used.
+        executablePath: process.env.CHROMIUM_PATH || undefined,
         args: [
           '--no-sandbox',
           '--disable-setuid-sandbox',
@@ -183,5 +184,5 @@ async function analyze(url) {
 }
 
 
-analyze();
+module.exports = { analyze };
 

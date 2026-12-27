@@ -9,12 +9,10 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 });
 
 function collectAndSendLinks() {
-  const links = Array.from(document.querySelectorAll("a[href]")).map((a) => a.href);
-
   fetch("http://localhost:3000/api/links/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ links }),
+    body: JSON.stringify({ url: location.href }),
   })
     .then(response => response.json())
     .then(data => {

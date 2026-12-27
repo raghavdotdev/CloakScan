@@ -4,6 +4,7 @@ const port = process.env.PORT || 3000;
 
 const { analyze } = require('./scripts/analyze'); // Import the analyze function
 
+app.use(require('cors')());
 app.use(express.json());
 
 app.post('/api/links/analyze', async (req, res) => {
@@ -23,5 +24,10 @@ app.post('/api/links/analyze', async (req, res) => {
 app.get('/', (req, res) => {
   res.send('CloakScan Backend is working 🚀');
 });
+
+// Vercel imports the app; running `npm start` locally starts a server.
+if (require.main === module) {
+  app.listen(port, () => console.log(`CloakScan backend listening on http://localhost:${port}`));
+}
 
 module.exports = app;
